@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" fill="none">
+  <defs>
+    <linearGradient id="bgCard" x1="0" y1="0" x2="640" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <radialGradient id="pinkSphere" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FF66FF"/>
+      <stop offset="55%" stop-color="#FF00CC"/>
+      <stop offset="100%" stop-color="#990077"/>
+    </radialGradient>
+    <radialGradient id="urpSphere" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="40%" stop-color="#10B981"/>
+      <stop offset="80%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#022C22"/>
+    </radialGradient>
+    <clipPath id="leftHalf">
+      <rect x="180" y="55" width="140" height="240"/>
+    </clipPath>
+    <clipPath id="rightHalf">
+      <rect x="320" y="55" width="140" height="240"/>
+    </clipPath>
+  </defs>
+
+  <rect width="640" height="380" rx="18" fill="url(#bgCard)"/>
+  <g opacity="0.14" stroke="#64748B" stroke-width="1">
+    <line x1="0" y1="76" x2="640" y2="76"/>
+    <line x1="0" y1="152" x2="640" y2="152"/>
+    <line x1="0" y1="228" x2="640" y2="228"/>
+    <line x1="0" y1="304" x2="640" y2="304"/>
+    <line x1="128" y1="0" x2="128" y2="380"/>
+    <line x1="256" y1="0" x2="256" y2="380"/>
+    <line x1="384" y1="0" x2="384" y2="380"/>
+    <line x1="512" y1="0" x2="512" y2="380"/>
+  </g>
+
+  <!-- Floor shadow -->
+  <ellipse cx="320" cy="285" rx="115" ry="20" fill="#020617" opacity="0.65"/>
+
+  <!-- Left Broken Pink Sphere -->
+  <g clip-path="url(#leftHalf)">
+    <circle cx="320" cy="175" r="98" fill="url(#pinkSphere)"/>
+  </g>
+
+  <!-- Right Fixed URP PBR Sphere -->
+  <g clip-path="url(#rightHalf)">
+    <circle cx="320" cy="175" r="98" fill="url(#urpSphere)"/>
+    <ellipse cx="352" cy="132" rx="28" ry="16" transform="rotate(-28 352 132)" fill="#ECFDF5" opacity="0.35"/>
+    <path d="M320 110 C365 120 395 155 398 195" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Split Divider -->
+  <line x1="320" y1="58" x2="320" y2="294" stroke="#F8FAFC" stroke-width="3" stroke-dasharray="6 4"/>
+  <circle cx="320" cy="175" r="18" fill="#0F172A" stroke="#F8FAFC" stroke-width="2.5"/>
+  <path d="M313 175H327M322 170L327 175L322 180" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Labels -->
+  <rect x="34" y="30" width="174" height="34" rx="8" fill="#4A044E" stroke="#F472B6" stroke-width="1.5"/>
+  <text x="121" y="52" text-anchor="middle" fill="#FBCFE8" font-family="Consolas, monospace" font-size="12.5" font-weight="700">InternalErrorShader</text>
+
+  <rect x="432" y="30" width="174" height="34" rx="8" fill="#064E3B" stroke="#34D399" stroke-width="1.5"/>
+  <text x="519" y="52" text-anchor="middle" fill="#A7F3D0" font-family="Consolas, monospace" font-size="12.5" font-weight="700">URP / Lit (Restored)</text>
+
+  <!-- Bottom Banner -->
+  <rect x="28" y="316" width="584" height="44" rx="10" fill="#090D16" opacity="0.9" stroke="#334155"/>
+  <text x="48" y="343" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="14" font-weight="700">Smart URP Material Migrator</text>
+  <text x="415" y="343" fill="#38BDF8" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Unity 2022.3 LTS &amp; Unity 6</text>
+</svg>

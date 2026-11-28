@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr" data-current-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart URP Material Migrator — Pink Shader Fixer for Unity | Mecronos</title>
+  <meta name="description" content="Fix broken pink materials (InternalErrorShader) and safely migrate legacy 3D asset packs to URP in Unity 2022.3 LTS and Unity 6 with Dry-Run preview and 1-Click Rollback." />
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js"></script>
+</head>
+<body>
+
+  <!-- ======================= NAVBAR ======================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Mecronos Home">
+        <img src="img/mecronos-logo.svg" alt="Mecronos Logo" />
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="index.html">
+              <span data-lang="fr">Accueil</span>
+              <span data-lang="en">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#products">
+              <span data-lang="fr">Nos Outils</span>
+              <span data-lang="en">Products</span>
+            </a>
+          </li>
+          <li>
+            <a href="smart-urp-migrator.html" class="active">Smart URP Migrator</a>
+          </li>
+          <li>
+            <a href="documentation.html">
+              <span data-lang="fr">Documentation</span>
+              <span data-lang="en">Documentation</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#support">Support</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= PRODUCT HERO ======================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-pink">
+            <span>Mecronos</span> • <span>v1.0.0</span> • <span>Unity 2022.3 LTS &amp; Unity 6</span>
+          </span>
+
+          <h1>
+            <span data-lang="fr">Fini les matériaux <span class="pink-text">roses</span> lors du passage vers <span class="urp-text">URP</span>.</span>
+            <span data-lang="en">Stop fighting <span class="pink-text">pink materials</span> when migrating to <span class="urp-text">URP</span>.</span>
+          </h1>
+
+          <p class="hero-lead">
+            <span data-lang="fr"><strong>Smart URP Material Migrator</strong> inspecte directement les données sérialisées brutes (<code>m_SavedProperties</code>) de vos fichiers <code>.mat</code> pour réparer les shaders supprimés, préserver le Cutout/Transparence/Émission et sécuriser chaque conversion avec un <strong>Rollback en 1 clic</strong>.</span>
+            <span data-lang="en"><strong>Smart URP Material Migrator</strong> reads raw serialized data (<code>m_SavedProperties</code>) directly inside <code>.mat</code> files to rescue deleted shaders, preserve Cutout/Transparency/Emission, and protect your project with <strong>1-Click Rollback</strong>.</span>
+          </p>
+
+          <div class="hero-cta">
+            <a href="#features" class="btn btn-urp">
+              <span>⚡</span>
+              <span data-lang="fr">Voir les fonctionnalités</span>
+              <span data-lang="en">Explore Features</span>
+            </a>
+            <a href="documentation.html" class="btn btn-secondary">
+              <span>📘</span>
+              <span data-lang="fr">Documentation en ligne</span>
+              <span data-lang="en">Online Documentation</span>
+            </a>
+            <a href="docs/SmartURPMigrator_UserGuide.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+              <span>⬇</span>
+              <span data-lang="fr">Guide PDF</span>
+              <span data-lang="en">PDF Manual</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="img/editor-window-preview.svg" alt="Smart URP Material Migrator EditorWindow Interface" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= INTERACTIVE BEFORE / AFTER ======================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-emerald">
+            <span data-lang="fr">Démonstration Interactive</span>
+            <span data-lang="en">Interactive Preview</span>
+          </span>
+          <h2>
+            <span data-lang="fr">Là où le convertisseur natif d'Unity abandonne, nous récupérons vos textures</span>
+            <span data-lang="en">Where Unity's Native Converter Gives Up, Your Properties Are Still Saved</span>
+          </h2>
+          <p>
+            <span data-lang="fr">Même quand un shader est manquant (<code>Hidden/InternalErrorShader</code>), Unity conserve les GUIDs des textures, couleurs et seuils dans le YAML du matériau. Glissez le curseur ci-dessous :</span>
+            <span data-lang="en">Even when a shader is missing (<code>Hidden/InternalErrorShader</code>), Unity still stores texture GUIDs, colors, and floats inside the <code>.mat</code> YAML. Drag the slider below:</span>
+          </p>
+        </div>
+
+        <div class="compare-box">
+          <div class="compare-stage">
+            <!-- AFTER LAYER (URP Restored) -->
+            <div class="compare-layer compare-after">
+              <div class="demo-shape urp-scifi">
+                <span>Sci-Fi Lit</span>
+                <small style="opacity:0.8;">HDR Emission</small>
+              </div>
+              <div class="demo-shape urp-foliage">
+                <span>Foliage</span>
+                <small style="opacity:0.85;">Cutout + 2-Sided</small>
+              </div>
+              <div class="demo-shape urp-glass">
+                <span>Glass</span>
+                <small style="opacity:0.85;">Transparent 0.35</small>
+              </div>
+            </div>
+
+            <!-- BEFORE LAYER (Broken Pink) -->
+            <div class="compare-layer compare-before" id="compareBefore">
+              <div class="demo-shape pink-mat">
+                <span>PINK ERROR</span>
+                <small>Missing Shader</small>
+              </div>
+              <div class="demo-shape pink-mat" style="border-radius: 18px;">
+                <span>PINK ERROR</span>
+                <small>Broken Cutout</small>
+              </div>
+              <div class="demo-shape pink-mat" style="border-radius: 16px;">
+                <span>PINK ERROR</span>
+                <small>Legacy Glass</small>
+              </div>
+            </div>
+
+            <!-- Handle -->
+            <div class="compare-handle" id="compareHandle">
+              <div class="compare-knob">↔</div>
+            </div>
+          </div>
+
+          <div class="compare-slider-bar">
+            <span style="font-size: 0.85rem; color: #f472b6; font-weight: 700;">Broken / Pink</span>
+            <input type="range" id="compareRange" min="0" max="100" value="46" aria-label="Before and After Comparison Slider" />
+            <span style="font-size: 0.85rem; color: #34d399; font-weight: 700;">Restored URP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 6 KEY FEATURES ======================= -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Core Capabilities</span>
+          <h2>
+            <span data-lang="fr">Tout ce qu'il faut pour migrer vos packs 3D sans stress</span>
+            <span data-lang="en">Everything Needed to Rescue Legacy 3D Packs Safely</span>
+          </h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">🧬</div>
+            <h3>
+              <span data-lang="fr">Lecture Sérialisée Profonde</span>
+              <span data-lang="en">Deep Serialized <code>.mat</code> Reader</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Lit <code>m_SavedProperties</code>, <code>m_ValidKeywords</code>, <code>m_InvalidKeywords</code> et le YAML brut sur disque pour retrouver <code>_MainTex</code>, <code>_Diffuse</code>, <code>_Albedo</code>, Normal, Metallic/Specular et Emission.</span>
+              <span data-lang="en">Inspects <code>m_SavedProperties</code>, <code>m_ValidKeywords</code>, <code>m_InvalidKeywords</code>, and raw YAML GUIDs to recover Albedo, Normal, Metallic/Specular, Occlusion, and Emission textures.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🌿</div>
+            <h3>
+              <span data-lang="fr">États de Surface Préservés</span>
+              <span data-lang="en">Critical Render States Intact</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Conserve automatiquement Opaque, Alpha Clipping (Cutout + seuil), Transparence (Alpha, Premultiply, Additive, Multiply), Double-Sided (<code>Cull Off</code>) et l'inversion <code>1 - Roughness</code>.</span>
+              <span data-lang="en">Automatically preserves Opaque, Alpha Clipping (Cutout threshold), Transparency blend modes, Double-Sided rendering, Soft Particles, and <code>1 - Roughness</code> inversion.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📦</div>
+            <h3>
+              <span data-lang="fr">Extracteur <code>.FBX</code> en 1 Clic</span>
+              <span data-lang="en">1-Click <code>.FBX</code> Material Unpacker</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Détecte les matériaux verrouillés en lecture seule à l'intérieur des fichiers <code>.fbx</code> / <code>.obj</code>, les extrait proprement en <code>.mat</code>, remappe le <code>ModelImporter</code> et les convertit en URP.</span>
+              <span data-lang="en">Detects read-only materials locked inside <code>.fbx</code> / <code>.obj</code> models, extracts standalone <code>.mat</code> files, remaps the <code>ModelImporter</code>, and migrates them in one click.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔍</div>
+            <h3>
+              <span data-lang="fr">Scanner Multi-Cibles &amp; Dry-Run</span>
+              <span data-lang="en">Multi-Scope Scanner &amp; Dry-Run</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Scannez tout le projet, un dossier précis, les scènes actives ou la sélection. Prévisualisez chaque propriété récupérée et choisissez <code>URP/Lit</code>, <code>Simple Lit</code> (Mobile) ou <code>Unlit</code>.</span>
+              <span data-lang="en">Scan Whole Project, Folder, Open Scenes, or Selection. Preview every recovered property before applying, with global or per-material URP shader overrides.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⏪</div>
+            <h3>
+              <span data-lang="fr">Backup &amp; Rollback 1-Clic</span>
+              <span data-lang="en">Byte-Exact Backup &amp; Rollback</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Sauvegarde automatique dans <code>UserSettings/SmartURPMigratorBackups/</code> (aucun doublon de GUID dans <code>Assets/</code>). Restaurez tout un lot ou un seul matériau, même après redémarrage d'Unity.</span>
+              <span data-lang="en">Automatic snapshots saved in <code>UserSettings/SmartURPMigratorBackups/</code> (zero GUID conflicts in <code>Assets/</code>). Undo a full batch or a single material anytime—even after restarting Unity.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🌲</div>
+            <h3>
+              <span data-lang="fr">Vérificateur Normal Map &amp; Trees</span>
+              <span data-lang="en">Normal Map &amp; Legacy Tree Fixer</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Signale et corrige en 1 clic les textures de Normal Map mal importées, et migre proprement les anciens arbres <em>Unity Tree Creator</em> sans spammer la Console.</span>
+              <span data-lang="en">Flags and fixes misconfigured Normal Map texture importers in 1 click, and cleanly migrates embedded legacy <em>Tree Creator</em> bark/leaf materials without Inspector console spam.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= COMPARISON TABLE ======================= -->
+    <section class="section section-alt" id="scope">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Comparison</span>
+          <h2>
+            <span data-lang="fr">Comparatif : Convertisseur Natif Unity vs Smart URP Migrator</span>
+            <span data-lang="en">Unity Native Converter vs. Smart URP Material Migrator</span>
+          </h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <span data-lang="fr">Fonctionnalité</span>
+                  <span data-lang="en">Capability</span>
+                </th>
+                <th>Unity Render Pipeline Converter</th>
+                <th>Smart URP Material Migrator</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span data-lang="fr">Matériaux Built-in <code>Standard</code> de base</span>
+                  <span data-lang="en">Basic Built-in <code>Standard</code> Materials</span>
+                </td>
+                <td class="status-yes">✔ Oui / Yes</td>
+                <td class="status-yes">✔ Oui / Yes</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="fr">Shaders supprimés / manquants (<code>InternalErrorShader</code> roses)</span>
+                  <span data-lang="en">Deleted / Missing Pink Shaders (<code>InternalErrorShader</code>)</span>
+                </td>
+                <td class="status-no">✘ Ignorés / Skipped</td>
+                <td class="status-yes">✔ Récupération sérialisée complète</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="fr">Alias de propriétés Custom (<code>_Diffuse</code>, <code>_Albedo</code>, <code>_Roughness</code>, etc.)</span>
+                  <span data-lang="en">Custom Shader Aliases (<code>_Diffuse</code>, <code>_Albedo</code>, <code>_Roughness</code>, etc.)</span>
+                </td>
+                <td class="status-no">✘ Non supporté / Unsupported</td>
+                <td class="status-yes">✔ +55 alias reconnus &amp; inversés</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="fr">Déverrouillage 1-clic des matériaux intégrés aux <code>.FBX</code></span>
+                  <span data-lang="en">1-Click Unpacking of Embedded <code>.FBX</code> Materials</span>
+                </td>
+                <td class="status-no">✘ Manuel uniquement / Manual only</td>
+                <td class="status-yes">✔ Extraction + Remapping auto</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="fr">Sauvegarde persistante &amp; Rollback après redémarrage Unity</span>
+                  <span data-lang="en">Persistent Backup &amp; Rollback Across Unity Restarts</span>
+                </td>
+                <td class="status-no">✘ Écrasement destructif / Destructive</td>
+                <td class="status-yes">✔ Rollback global ou matériau par matériau</td>
+              </tr>
+              <tr>
+                <td>
+                  <span data-lang="fr">Choix du workflow cible (ex : forcer <code>URP/Simple Lit</code> pour Mobile)</span>
+                  <span data-lang="en">Target Workflow Override (e.g. Force <code>URP/Simple Lit</code> for Mobile)</span>
+                </td>
+                <td class="status-no">✘ Non / No</td>
+                <td class="status-yes">✔ Global ou ligne par ligne</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Honest Engineering Scope -->
+        <div class="callout callout-warn" style="margin-top: 2rem;">
+          <h4>
+            <span data-lang="fr">⚠️ Note de transparence technique ( Périmètre de la V1.0 )</span>
+            <span data-lang="en">⚠️ Transparent Engineering Scope Note</span>
+          </h4>
+          <p>
+            <span data-lang="fr"><strong>Smart URP Material Migrator</strong> est un outil de <strong>migration de données sérialisées et d'états de surface</strong>, et non un compilateur de code shader CG vers HLSL. Les shaders custom reposant sur du code procédural (vagues d'eau animées, vent par déplacement de sommets, éclairage Toon sur mesure) verront leurs textures, couleurs, découpe alpha, transparence et émission proprement restaurés dans un shader natif URP, mais leurs effets procéduraux nécessiteront un shader URP dédié.</span>
+            <span data-lang="en"><strong>Smart URP Material Migrator</strong> is a <strong>serialized material property &amp; render-state migrator</strong>, not a CG-to-HLSL shader code transpiler. Materials relying on custom procedural shader code (animated water waves, custom vertex wind, custom toon lighting) will have their textures, colors, cutout, transparency, and emission cleanly recovered into native URP shaders, while procedural code effects require a dedicated URP shader.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FAQ ======================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">FAQ</span>
+          <h2>
+            <span data-lang="fr">Questions Fréquentes</span>
+            <span data-lang="en">Frequently Asked Questions</span>
+          </h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-lang="fr">Quelles versions d'Unity et d'URP sont compatibles ?</span>
+              <span data-lang="en">Which versions of Unity and URP are supported?</span>
+            </summary>
+            <p>
+              <span data-lang="fr">L'outil est nativement compatible avec <strong>Unity 2022.3 LTS</strong> et <strong>Unity 6 (6000.0 LTS et versions ultérieures)</strong> utilisant l'Universal Render Pipeline (URP 14+ et URP 17+).</span>
+              <span data-lang="en">Fully tested and supported on <strong>Unity 2022.3 LTS</strong> and <strong>Unity 6 (6000.0 LTS and newer)</strong> with the Universal Render Pipeline (URP 14+ and URP 17+).</span>
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-lang="fr">Est-ce que l'outil risque d'écraser mes shaders URP Custom déjà fonctionnels (ex: Stylized Water URP) ?</span>
+              <span data-lang="en">Will it overwrite my existing custom URP shaders (e.g., Stylized Water 2 URP)?</span>
+            </summary>
+            <p>
+              <span data-lang="fr">Non ! Le scanner inspecte le tag interne <code>RenderPipeline = UniversalPipeline</code> de chaque shader et classe automatiquement tous les shaders URP valides (natifs ou Shader Graph / custom URP) dans la catégorie verte <strong>Already URP OK</strong>, décochée par défaut.</span>
+              <span data-lang="en">No! The scanner inspects the internal <code>RenderPipeline = UniversalPipeline</code> shader tag and automatically marks valid native or custom URP shaders as <strong>Already URP OK</strong> (unchecked by default).</span>
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-lang="fr">Où sont stockées les sauvegardes (Backups) ? Risquent-elles de dupliquer mes GUIDs ?</span>
+              <span data-lang="en">Where are backups stored? Do they cause duplicate GUID errors?</span>
+            </summary>
+            <p>
+              <span data-lang="fr">Toutes les sauvegardes sont enregistrées <strong>en dehors</strong> du dossier <code>Assets/</code>, dans <code>UserSettings/SmartURPMigratorBackups/</code>. Unity ne les importe pas comme doublons, il n'y a aucun conflit de GUID, zéro impact sur votre build, et elles persistent même si vous fermez et rouvrez Unity le lendemain.</span>
+              <span data-lang="en">Snapshots are saved <strong>outside</strong> <code>Assets/</code> inside <code>UserSettings/SmartURPMigratorBackups/</code>. Unity never imports them as duplicate assets, causing zero GUID conflicts and zero build bloat, while remaining persistent across Unity restarts.</span>
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="img/mecronos-logo.svg" alt="Mecronos" style="height: 36px; margin-bottom: 0.85rem;" />
+          <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 320px;">
+            <span data-lang="fr">Studio indépendant d'outils et d'extensions d'éditeur pour Unity Engine.</span>
+            <span data-lang="en">Independent Unity Editor tools &amp; workflow extensions publisher.</span>
+          </p>
+        </div>
+
+        <div>
+          <h4>
+            <span data-lang="fr">Produits</span>
+            <span data-lang="en">Products</span>
+          </h4>
+          <ul>
+            <li><a href="smart-urp-migrator.html">Smart URP Material Migrator</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#scope">Comparison &amp; Scope</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Ressources</h4>
+          <ul>
+            <li><a href="documentation.html">Documentation Web</a></li>
+            <li><a href="docs/SmartURPMigrator_UserGuide.pdf" target="_blank" rel="noopener">User Guide (PDF)</a></li>
+            <li><a href="index.html#support">Support Technique</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>
+            <span data-lang="fr">Légal</span>
+            <span data-lang="en">Legal</span>
+          </h4>
+          <ul>
+            <li>
+              <a href="politique_confidentialite.html">
+                <span data-lang="fr">Politique de Confidentialité</span>
+                <span data-lang="en">Privacy Policy</span>
+              </a>
+            </li>
+            <li><a href="mailto:support@mecronos.com">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© <span class="js-year">2025</span> <strong>Mecronos</strong>. All rights reserved.</div>
+        <div>
+          <span data-lang="fr">Unity est une marque déposée d'Unity Technologies.</span>
+          <span data-lang="en">Unity is a trademark or registered trademark of Unity Technologies.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

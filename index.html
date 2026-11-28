@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr" data-current-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mecronos — Unity Editor Tools &amp; Game Dev Solutions</title>
+  <meta name="description" content="Official Unity Asset Store Publisher website for Mecronos. Non-destructive Unity Editor extensions, rendering workflow utilities, documentation, and developer support." />
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js"></script>
+</head>
+<body>
+
+  <!-- ======================= NAVBAR ======================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Mecronos Home">
+        <img src="img/mecronos-logo.svg" alt="Mecronos Logo" />
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="index.html" class="active">
+              <span data-lang="fr">Accueil</span>
+              <span data-lang="en">Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#products">
+              <span data-lang="fr">Nos Outils</span>
+              <span data-lang="en">Products</span>
+            </a>
+          </li>
+          <li>
+            <a href="smart-urp-migrator.html">Smart URP Migrator</a>
+          </li>
+          <li>
+            <a href="documentation.html">
+              <span data-lang="fr">Documentation</span>
+              <span data-lang="en">Documentation</span>
+            </a>
+          </li>
+          <li>
+            <a href="#support">Support</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= PUBLISHER HERO ======================= -->
+    <section class="hero">
+      <div class="container hero-center">
+        <span class="badge">
+          <span>⚡</span>
+          <span data-lang="fr">Éditeur Officiel — Outils &amp; Extensions Unity</span>
+          <span data-lang="en">Official Unity Asset Store Publisher</span>
+        </span>
+
+        <h1>
+          <span data-lang="fr">Des outils d'éditeur <span class="gradient-text">fiables, rapides et non-destructifs</span> pour les développeurs Unity.</span>
+          <span data-lang="en">Building <span class="gradient-text">fast, safe &amp; non-destructive</span> workflow tools for Unity developers.</span>
+        </h1>
+
+        <p class="hero-lead">
+          <span data-lang="fr"><strong>Mecronos</strong> conçoit des micro-outils C# pragmatiques pour éliminer les tâches techniques répétitives sur Unity 2022 LTS et Unity 6 — avec zéro impact sur le poids de vos jeux compilés.</span>
+          <span data-lang="en"><strong>Mecronos</strong> crafts focused C# Editor extensions designed to eliminate tedious pipeline friction in Unity 2022 LTS and Unity 6 — with zero runtime overhead in your shipped builds.</span>
+        </p>
+
+        <div class="hero-cta">
+          <a href="#products" class="btn btn-primary">
+            <span data-lang="fr">Découvrir nos produits</span>
+            <span data-lang="en">Explore Our Assets</span>
+          </a>
+          <a href="documentation.html" class="btn btn-secondary">
+            <span>📘</span>
+            <span data-lang="fr">Centre de Documentation</span>
+            <span data-lang="en">Documentation Hub</span>
+          </a>
+          <a href="docs/SmartURPMigrator_UserGuide.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+            <span>⬇</span>
+            <span data-lang="fr">Manuel PDF</span>
+            <span data-lang="en">User Guide (PDF)</span>
+          </a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <div class="trust-value">Unity 2022.3 &amp; 6</div>
+            <div class="trust-label">
+              <span data-lang="fr">Compatibilité LTS vérifiée</span>
+              <span data-lang="en">Verified LTS Compatibility</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-value">0 KB Runtime</div>
+            <div class="trust-label">
+              <span data-lang="fr">100 % Editor-Only (.asmdef)</span>
+              <span data-lang="en">100% Editor-Only (.asmdef)</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-value">1-Click Rollback</div>
+            <div class="trust-label">
+              <span data-lang="fr">Philosophie non-destructive</span>
+              <span data-lang="en">Non-Destructive By Design</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-value">&lt; 24–48h</div>
+            <div class="trust-label">
+              <span data-lang="fr">Support développeur réactif</span>
+              <span data-lang="en">Direct Developer Support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= STUDIO PILLARS ======================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-emerald">
+            <span data-lang="fr">ADN Mecronos</span>
+            <span data-lang="en">Our Engineering Standards</span>
+          </span>
+          <h2>
+            <span data-lang="fr">Pourquoi les studios font confiance aux outils Mecronos</span>
+            <span data-lang="en">Why Developers Choose Mecronos Tools</span>
+          </h2>
+          <p>
+            <span data-lang="fr">Chaque asset publié par Mecronos respecte trois engagements techniques stricts avant sa mise en ligne.</span>
+            <span data-lang="en">Every package published by Mecronos follows three strict engineering commitments before release.</span>
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>
+              <span data-lang="fr">Sécurité Non-Destructive</span>
+              <span data-lang="en">Safety &amp; Instant Rollback</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Aucun outil ne devrait écraser vos assets sans filet de sécurité. Nos outils intègrent un mode Dry-Run (prévisualisation) et des snapshots automatiques hors du dossier <code>Assets/</code>.</span>
+              <span data-lang="en">No editor utility should overwrite project assets blindly. Our tools feature interactive Dry-Run previews and byte-exact backups stored safely outside <code>Assets/</code>.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>
+              <span data-lang="fr">Zéro Impact sur le Build</span>
+              <span data-lang="en">Zero Build Overhead</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Isolés dans des <code>Assembly Definitions</code> exclusivement réservées à l'éditeur, nos scripts ne sont jamais compilés dans vos exécutables PC, Mobile ou Console.</span>
+              <span data-lang="en">Strictly isolated inside Editor-only <code>.asmdef</code> assemblies, our code never bloats or touches your final Windows, Mobile, Web, or Console builds.</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📖</div>
+            <h3>
+              <span data-lang="fr">Code Propre &amp; Documenté</span>
+              <span data-lang="en">Clean Source &amp; Offline Docs</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Code source C# complet fourni sans DLL opaque, zéro warning de compilation Roslyn, accompagné d'une documentation en ligne et d'un manuel PDF hors-ligne.</span>
+              <span data-lang="en">Full readable C# source code included (no black-box DLLs), zero compiler warnings, paired with both online documentation and an offline PDF manual.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PRODUCTS CATALOGUE ======================= -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-pink">
+            <span data-lang="fr">Catalogue Officiel</span>
+            <span data-lang="en">Product Lineup</span>
+          </span>
+          <h2>
+            <span data-lang="fr">Nos Produits pour Unity</span>
+            <span data-lang="en">Unity Editor Extensions by Mecronos</span>
+          </h2>
+          <p>
+            <span data-lang="fr">Des solutions ciblées pour accélérer la migration et la production de vos projets 3D.</span>
+            <span data-lang="en">Purpose-built solutions to accelerate asset migration and 3D scene production.</span>
+          </p>
+        </div>
+
+        <!-- Featured Product: Smart URP Material Migrator -->
+        <div class="product-showcase">
+          <div class="product-showcase-media">
+            <a href="smart-urp-migrator.html">
+              <img src="img/smart-urp-card.svg" alt="Smart URP Material Migrator Preview" />
+            </a>
+          </div>
+
+          <div>
+            <span class="badge badge-emerald">v1.0.0 • Disponible / Available</span>
+            <h3 style="font-size: 1.7rem; margin: 0.75rem 0 0.5rem;">
+              Smart URP Material Migrator &amp; Pink Shader Fixer
+            </h3>
+            <p style="color: var(--text-secondary);">
+              <span data-lang="fr">Réparez les matériaux roses (<code>InternalErrorShader</code>) et migrez les anciens packs 3D vers URP en lisant directement les propriétés brutes sérialisées des fichiers <code>.mat</code> — là où le convertisseur natif d'Unity abandonne.</span>
+              <span data-lang="en">Fix broken pink materials (<code>InternalErrorShader</code>) and migrate legacy 3D packs to URP by inspecting raw serialized <code>.mat</code> properties — succeeding right where Unity's built-in converter gives up.</span>
+            </p>
+
+            <ul class="feature-checklist">
+              <li>
+                <span class="check">✔</span>
+                <span data-lang="fr">Récupère textures, Tiling/Offset et couleurs même si le shader d'origine a été supprimé</span>
+                <span data-lang="en">Recovers textures, Tiling/Offset &amp; colors even when the original shader was deleted</span>
+              </li>
+              <li>
+                <span class="check">✔</span>
+                <span data-lang="fr">Préserve Alpha Cutout, Transparence, Double-Sided, Roughness inversée et Émission HDR</span>
+                <span data-lang="en">Preserves Alpha Cutout, Transparency, Double-Sided foliage, Roughness &amp; HDR Emission</span>
+              </li>
+              <li>
+                <span class="check">✔</span>
+                <span data-lang="fr">Déverrouillage 1-clic des matériaux coincés dans les modèles <code>.FBX</code> &amp; <code>Tree Creator</code></span>
+                <span data-lang="en">1-Click extraction of read-only materials embedded inside <code>.FBX</code> models &amp; legacy Trees</span>
+              </li>
+              <li>
+                <span class="check">✔</span>
+                <span data-lang="fr">Tableau Dry-Run interactif + Sauvegarde &amp; Rollback complet ou unitaire en 1 clic</span>
+                <span data-lang="en">Interactive Dry-Run preview table + byte-exact 1-Click Batch or Single Rollback</span>
+              </li>
+            </ul>
+
+            <div class="hero-cta">
+              <a href="smart-urp-migrator.html" class="btn btn-urp">
+                <span data-lang="fr">Voir la page du produit →</span>
+                <span data-lang="en">View Product Details →</span>
+              </a>
+              <a href="documentation.html" class="btn btn-secondary">
+                <span data-lang="fr">Lire la Doc</span>
+                <span data-lang="en">Read Docs</span>
+              </a>
+              <a href="docs/SmartURPMigrator_UserGuide.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+                PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PUBLISHER SUPPORT SECTION ======================= -->
+    <section class="section section-alt" id="support">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Support &amp; Contact</span>
+          <h2>
+            <span data-lang="fr">Support Technique &amp; Assistance Éditeur</span>
+            <span data-lang="en">Technical Support &amp; Publisher Contact</span>
+          </h2>
+          <p>
+            <span data-lang="fr">Besoin d'aide avec l'un de nos packages Unity ou vous avez rencontré un matériau exotique particulier ? Nous répondons sous 24 à 48 heures ouvrées.</span>
+            <span data-lang="en">Need assistance with any Mecronos package or ran into a tricky legacy asset pack? Reach out directly—we respond within 24 to 48 business hours.</span>
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">✉️</div>
+            <h3>
+              <span data-lang="fr">Contact Email Direct</span>
+              <span data-lang="en">Direct Email Support</span>
+            </h3>
+            <p style="margin-bottom: 0.85rem;">
+              <span data-lang="fr">Pour toute question technique, rapport de bug ou demande d'amélioration :</span>
+              <span data-lang="en">For technical assistance, bug reports, or feature requests:</span>
+            </p>
+            <p>
+              <a href="mailto:support@mecronos.com" style="font-weight: 700;">support@mecronos.com</a>
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📘</div>
+            <h3>
+              <span data-lang="fr">Documentation &amp; PDF</span>
+              <span data-lang="en">Online &amp; Offline Manuals</span>
+            </h3>
+            <p style="margin-bottom: 0.85rem;">
+              <span data-lang="fr">Consultez nos guides pas-à-pas, tables de correspondance de shaders et FAQ en libre accès :</span>
+              <span data-lang="en">Browse step-by-step guides, shader property mapping tables, and troubleshooting tips:</span>
+            </p>
+            <p>
+              <a href="documentation.html" style="font-weight: 700;">
+                <span data-lang="fr">Ouvrir la documentation →</span>
+                <span data-lang="en">Open Documentation →</span>
+              </a>
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🔧</div>
+            <h3>
+              <span data-lang="fr">Diagnostic Rapide de Bug</span>
+              <span data-lang="en">Fast Issue Resolution</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Indiquez votre version d'Unity (ex : <code>2022.3.62f3</code> ou <code>6000.0</code>), votre version URP et joignez si possible le fichier <code>.mat</code> concerné pour un correctif ultra-rapide.</span>
+              <span data-lang="en">Include your Unity version (e.g., <code>2022.3.62f3</code> or <code>6000.0</code>), URP version, and optionally attach the sample <code>.mat</code> file so we can reproduce and assist immediately.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="img/mecronos-logo.svg" alt="Mecronos" style="height: 36px; margin-bottom: 0.85rem;" />
+          <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 320px;">
+            <span data-lang="fr">Studio indépendant d'outils et d'extensions d'éditeur pour Unity Engine. Conçu par des développeurs, pour des développeurs.</span>
+            <span data-lang="en">Independent Unity Editor tools &amp; workflow extensions publisher. Built by developers, for developers.</span>
+          </p>
+        </div>
+
+        <div>
+          <h4>
+            <span data-lang="fr">Produits</span>
+            <span data-lang="en">Products</span>
+          </h4>
+          <ul>
+            <li><a href="smart-urp-migrator.html">Smart URP Material Migrator</a></li>
+            <li><a href="smart-urp-migrator.html#features">Features &amp; Dry-Run</a></li>
+            <li><a href="smart-urp-migrator.html#scope">Scope &amp; Compatibility</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Ressources</h4>
+          <ul>
+            <li><a href="documentation.html">Documentation Web</a></li>
+            <li><a href="docs/SmartURPMigrator_UserGuide.pdf" target="_blank" rel="noopener">User Guide (PDF)</a></li>
+            <li><a href="index.html#support">Support Technique</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>
+            <span data-lang="fr">Légal</span>
+            <span data-lang="en">Legal</span>
+          </h4>
+          <ul>
+            <li>
+              <a href="politique_confidentialite.html">
+                <span data-lang="fr">Politique de Confidentialité</span>
+                <span data-lang="en">Privacy Policy</span>
+              </a>
+            </li>
+            <li><a href="mailto:support@mecronos.com">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © <span class="js-year">2025</span> <strong>Mecronos</strong>. All rights reserved.
+        </div>
+        <div>
+          <span data-lang="fr">Unity est une marque déposée d'Unity Technologies. Mecronos n'est pas affilié à Unity Technologies.</span>
+          <span data-lang="en">Unity is a trademark or registered trademark of Unity Technologies. Mecronos is not affiliated with Unity Technologies.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
